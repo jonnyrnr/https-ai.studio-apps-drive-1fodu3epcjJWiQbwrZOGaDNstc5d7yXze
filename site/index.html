@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swampify · Desktop OSINT research, one window</title><meta name="description" content="A JUCE desktop app that wraps two popular open-source intelligence tools, theHarvester and Sherlock, for content research on domains and usernames. For lawful, authorised research only.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--a:#7ee787;--b:#3fb950;--bg:#07080c;--line:#1b1f2c;--muted:#8e95a8}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 85% -5%,color-mix(in srgb,var(--a) 22%,transparent),transparent 60%),var(--bg);color:#eef0f6;font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--b)}.w{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}nav b{font-weight:800}nav a.gh{color:#eef0f6;text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:14px}
+.hero img{width:100%;border-radius:18px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+h1{font-size:clamp(34px,5vw,56px);letter-spacing:-1.5px;line-height:1.05;margin:44px 0 14px}
+.lead{font-size:20px;color:#c5cad7;max-width:760px}.k{font:500 12px "JetBrains Mono",monospace;letter-spacing:3px;text-transform:uppercase;color:var(--b)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 10px}.btn{text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));color:#06070b}.btn.g{background:none;color:#eef0f6;border:1px solid var(--line)}
+h2{font-size:26px;letter-spacing:-.5px;margin:64px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.f{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02);color:#cfd4e0}.f b{color:#fff}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
+.cmd{position:relative;margin:10px 0}.cmd pre{margin:0;background:#0d0f16;border:1px solid var(--line);border-radius:12px;padding:16px 70px 16px 18px;overflow:auto}.cmd pre code{background:none;padding:0;color:#d9f99d}
+.cmd button{position:absolute;right:10px;top:10px;font:500 12px "JetBrains Mono",monospace;background:#1a1e2b;color:#cfd4e0;border:1px solid var(--line);border-radius:8px;padding:5px 9px;cursor:pointer}
+figure{margin:0}figure img{width:100%;border-radius:12px;border:1px solid var(--line)}figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+ul.n{color:#c5cad7}footer{margin:80px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px}</style></head>
+<body><div class="w"><nav><b>Swampify</b><a class="gh" href="https://github.com/jonnyrnr/https-ai.studio-apps-drive-1fodu3epcjJWiQbwrZOGaDNstc5d7yXze">★ GitHub</a></nav>
+<section class="hero"><img src="banner.svg" alt="Swampify"><p class="k" style="margin-top:34px">C++ · JUCE · Python</p>
+<h1>Desktop OSINT research, one window</h1><p class="lead">A JUCE desktop app that wraps two popular open-source intelligence tools, theHarvester and Sherlock, for content research on domains and usernames. For lawful, authorised research only.</p>
+<div class="btns"><a class="btn" href="#install">Install</a><a class="btn g" href="https://github.com/jonnyrnr/https-ai.studio-apps-drive-1fodu3epcjJWiQbwrZOGaDNstc5d7yXze">Source on GitHub →</a></div></section>
+<h2>Features</h2><div class="grid"><div class="f"><b>Native JUCE GUI</b> (C++17), cross-platform desktop</div><div class="f"><b>theHarvester</b>: emails, subdomains, IPs and URLs from public sources</div><div class="f"><b>Sherlock</b>: find a username across 300+ sites</div><div class="f"><b>Safe input</b>: allow-list sanitising (letters, digits, <code>.</code>, <code>-</code>, <code>_</code>) blocks shell and option injection</div><div class="f">Python tools run from an isolated venv; build, deploy and Docker scripts included</div></div>
+
+<h2 id="install">Install</h2><div class="cmd"><pre><code>git clone https://github.com/jonnyrnr/https-ai.studio-apps-drive-1fodu3epcjJWiQbwrZOGaDNstc5d7yXze.git swampify &amp;&amp; cd swampify &amp;&amp; ./build.sh</code></pre><button onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent='copied';setTimeout(()=>this.textContent='copy',1200)">copy</button></div><div class="cmd"><pre><code>./deploy-docker.sh   # or run it in Docker</code></pre><button onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent='copied';setTimeout(()=>this.textContent='copy',1200)">copy</button></div>
+<h2>Notes</h2><ul class="n"><li>Repo is meant to be renamed to <code>swampify</code>.</li><li>Scans currently run on the UI thread; moving them to a background thread is next.</li></ul>
+<footer>MIT © Jonathan Wiese · <a href="https://github.com/jonnyrnr">@jonnyrnr</a> · <a href="https://jonnyrnr.github.io/sonicScapeMedia/">SonicScape Media</a></footer></div></body></html>
