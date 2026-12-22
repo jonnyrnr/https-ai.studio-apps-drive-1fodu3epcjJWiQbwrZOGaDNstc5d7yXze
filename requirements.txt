@@ -1,2 +1,2 @@
-theHarvester==0.0.1
-sherlock-project==0.16.0
+theHarvester @ git+https://github.com/laramies/theHarvester.git
+sherlock-project>=0.16.0

@@ -33,6 +33,9 @@ juce_add_gui_app(Swampify
     BUNDLE_ID "com.swampify.app"
     VERSION 0.1.0)
 
+# Sources include <JuceHeader.h>, which JUCE only creates when asked to
+juce_generate_juce_header(Swampify)
+
 # Add source files
 target_sources(Swampify PRIVATE
     src/Main.cpp

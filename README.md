@@ -1,4 +1,6 @@
-# Swampify - OSINT Content Research Tool
+# Swampify — OSINT Content Research Tool
+
+> Suggested repository name: **`swampify`** (the current name is an auto-generated AI Studio URL).
 
 Swampify is a cross-platform desktop application that combines JUCE framework with Python OSINT tools for content research and intelligence gathering.
 
@@ -79,4 +81,20 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed deployment instructions.
 
 ## License
 
-See project repository for license information. 
+See project repository for license information.
+
+## Status
+
+All three C++ sources compile against JUCE 7.0.11 headers (verified with clang, compile-only; full link not yet verified). Fixed in this pass:
+
+- `CMakeLists.txt` never generated `JuceHeader.h` / `ProjectInfo`, which every source includes, so the build could not succeed — added `juce_generate_juce_header(Swampify)`.
+- Tool commands used `source venv/bin/activate` under `popen()` (`/bin/sh`), which fails on Debian/Ubuntu; the venv's binaries are now called directly.
+- Input sanitising switched from a block-list to an allow-list (letters, digits, `.`, `-`, `_`), closing shell- and option-injection gaps (spaces, newlines, leading `-`).
+- `requirements.txt` pinned `theHarvester==0.0.1`, a placeholder on PyPI; it now installs the real tool from GitHub.
+
+**Next steps:** run tool commands on a background thread (the UI currently blocks while a scan runs), and update the default theHarvester sources (Google was removed upstream).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Use only for lawful, authorised research.
+

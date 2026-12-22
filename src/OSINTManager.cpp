@@ -1,4 +1,5 @@
 #include "OSINTManager.h"
+#include <cctype>
 #include <cstdlib>
 #include <array>
 #include <memory>
@@ -34,32 +35,38 @@ bool OSINTManager::checkPythonEnvironment()
 
 std::string OSINTManager::sanitizeInput(const std::string& input)
 {
-    // Remove potentially dangerous characters for shell commands
-    std::string sanitized = input;
-    std::regex dangerousChars("[;&|`$(){}\\[\\]<>'\"]");
-    sanitized = std::regex_replace(sanitized, dangerousChars, "");
-    
-    // Trim whitespace
-    sanitized.erase(0, sanitized.find_first_not_of(" \t\n\r"));
-    sanitized.erase(sanitized.find_last_not_of(" \t\n\r") + 1);
-    
+    // Allow-list instead of block-list: domains and usernames only need
+    // letters, digits, '.', '-' and '_'. Everything else (spaces, quotes,
+    // shell metacharacters, newlines, leading '-') is dropped, which prevents
+    // both shell injection and option injection into the wrapped tools.
+    std::string sanitized;
+    for (char c : input)
+    {
+        if (std::isalnum(static_cast<unsigned char>(c)) || c == '.' || c == '-' || c == '_')
+            sanitized += c;
+    }
+
+    while (!sanitized.empty() && sanitized.front() == '-')
+        sanitized.erase(0, 1);
+
+    if (sanitized.size() > 253)
+        sanitized.resize(253);
+
     return sanitized;
 }
 
 std::string OSINTManager::buildCommand(const std::string& tool, const std::string& args)
 {
-    juce::File venvActivate("venv/bin/activate");
+    // popen() runs /bin/sh, where `source` is not available (dash on
+    // Debian/Ubuntu), so call the tool from the venv's bin/ directly.
+    juce::File venvTool("venv/bin/" + juce::String(tool));
     std::ostringstream command;
-    
-    if (venvActivate.exists())
-    {
-        command << "source venv/bin/activate && " << tool << " " << args << " 2>&1";
-    }
+
+    if (venvTool.existsAsFile())
+        command << venvTool.getFullPathName().toStdString() << " " << args << " 2>&1";
     else
-    {
         command << tool << " " << args << " 2>&1";
-    }
-    
+
     return command.str();
 }
 
